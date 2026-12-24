@@ -1,5 +1,7 @@
 # Astra Vault Website
 
+[Situs resmi Astra Vault](https://astravaultapp.pages.dev/) · [English](https://astravaultapp.pages.dev/index-en)
+
 Source website statis Astra Vault untuk deployment otomatis melalui GitHub dan Cloudflare Pages.
 
 ## Struktur
@@ -38,4 +40,4 @@ Edit file di `dist/`, lalu commit dan push ke branch `main`. Cloudflare Pages ak
 
 ## Batas fitur
 
-Website ini merupakan website statis. Demo brankas dan demo Bluetooth adalah simulasi di browser, bukan penyimpanan brankas atau transfer Bluetooth sungguhan. Informasi rilis dan tautan APK bergantung pada layanan GitHub publiks.
+Website ini merupakan website statis. Demo brankas dan demo Bluetooth adalah simulasi di browser, bukan penyimpanan brankas atau transfer Bluetooth sungguhan. Informasi rilis dan tautan APK bergantung pada layanan GitHub publik.
