@@ -38,4 +38,4 @@ Edit file di `dist/`, lalu commit dan push ke branch `main`. Cloudflare Pages ak
 
 ## Batas fitur
 
-Website ini merupakan website statis. Demo brankas dan demo Bluetooth adalah simulasi di browser, bukan penyimpanan brankas atau transfer Bluetooth sungguhan. Informasi rilis dan tautan APK bergantung pada layanan GitHub publik.
+Website ini merupakan website statis. Demo brankas dan demo Bluetooth adalah simulasi di browser, bukan penyimpanan brankas atau transfer Bluetooth sungguhan. Informasi rilis dan tautan APK bergantung pada layanan GitHub publiks.
