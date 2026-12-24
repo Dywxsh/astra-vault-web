@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Simpan foto, video, komik, dan PDF di brankas terenkripsi di ponsel Android.">
+<title>Astra Vault — Private Vault</title>
+<link rel="icon" href="./favicon.ico?v=av151" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-round.png?v=av151">
+<link rel="icon" href="./favicon-32.png?v=av151" sizes="32x32" type="image/png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./astra.svg?v=av151">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=av151">
+<link rel="manifest" href="./site.webmanifest?v=av151">
+<link rel="canonical" href="./">
+<meta property="og:title" content="Astra Vault — Private Vault">
+<meta property="og:description" content="Simpan foto, video, komik, dan PDF di brankas terenkripsi di ponsel Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="./">
+<meta property="og:image" content="./logo.png?v=av151">
+<link rel="stylesheet" href="style.css?v=av151">
+<link rel="stylesheet" href="navigation.css?v=40"><script defer src="navigation.js?v=40"></script><link rel="stylesheet" href="vault.css">
+<link rel="stylesheet" href="mobile.css?v=49"></head>
+<body id="atas">
+<header class="site-header">
+<div class="wrap mast">
+<a class="brand" href="#atas"><span class="brand-name">Astra <span class="brand-app">Vault</span></span></a>
+<nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#instalasi">Instalasi</a><a href="#pengembang">Pengembang</a><a href="hubungi.html">FAQ</a></nav><div class="switch" role="group" aria-label="Bahasa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><a href="index.html" hreflang="id" lang="id" aria-label="Bahasa Indonesia" aria-current="page">ID</a><a href="index-en.html" hreflang="en" lang="en" aria-label="English">EN</a></div>
+</div>
+<div class="scroll-progress" aria-hidden="true">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+</div>
+</header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div class="pitch">
+ <div class="platform"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0Z"/><path stroke="currentColor" stroke-width="1.6" d="M7 10 4 5m13 5 3-5"/><circle cx="8" cy="13" r="1" fill="#091522"/><circle cx="16" cy="13" r="1" fill="#091522"/></svg>Android 8.0+ &nbsp; · &nbsp; Gratis</div>
+ <h1 id="hero-title">File pribadi, <span>satu brankas.</span></h1>
+ <p class="intro">Kunci foto, video, komik, dan PDF di ponselmu dengan PIN atau sidik jari.</p>
+ <div class="cta"><a class="get" href="https://github.com/Dywxsh/Private-vault/releases/download/v1.5.1/PrivateVault-v1.5.1-code23.apk">Unduh APK v1.5.1</a><a href="#instalasi">Cara pasang</a></div></div>
+ <figure class="vault" aria-label="Simulasi brankas">
+<div class="collection">
+<div class="vault-top"><strong><i></i>Brankas demo</strong><button class="secure"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path class="shackle" d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg>Kunci</button></div>
+<ul class="slides">
+<li data-media="foto"><button type="button" aria-label="Buka foto Bima Sakti"><img src="bima-sakti.webp" alt=""><span>Bima Sakti</span></button></li>
+<li hidden data-media="video"><button type="button" aria-label="Buka video bunga mekar"><img src="bunga.webp" alt=""><span>Bunga mekar</span></button></li>
+<li hidden data-media="komik"><button type="button" aria-label="Baca komik CBZ Little Nemo"><img src="koleksi-komik.webp" alt=""><span>Little Nemo</span></button></li>
+</ul>
+<div class="choices" role="group" aria-label="Pilih media contoh"><button aria-pressed="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-6 5 7"/></svg>Foto</button><button aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>Video</button><button aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg>Komik</button></div>
+</div>
+<div class="keypad" hidden>
+<div class="seal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path class="shackle" d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg></div>
+<h2>Brankas terkunci</h2>
+<p>Gunakan PIN demo <b>1234</b></p>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="digits"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button aria-label="Hapus semua">C</button><button>0</button><button aria-label="Hapus satu digit">⌫</button></div>
+<div role="status" class="feedback"></div>
+</div>
+</figure>
+</section>
+<section id="fitur" class="block"><h2>Di dalam Astra Vault</h2><div class="tools"><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><div><h3>Mudah ditemukan</h3><p>Pakai folder, favorit, dan tag. Cari nama serupa untuk memeriksa salinan.</p></div></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><div><h3>Komik dan PDF</h3><p>Baca CBZ, CBR, ZIP berisi gambar, dan PDF. Simpan satu atau semua halaman komik.</p></div></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z M3 16l6-6 5 5 3-3 4 4 M16 8h.1"/></svg><div><h3>Buka dari galeri</h3><p>Pratinjau foto, video, atau dokumen tanpa impor. Brankas tetap terkunci.</p></div></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14-8v16L5 12zm14-8-7-2v20l7-2"/></svg><div><h3>Berbagi file</h3><p>Kirim paket berpassword lewat Quick Share atau coba Bluetooth versi beta.</p></div></article></div></section><section class="block guide"><h2>Panduan singkat</h2><details id="instalasi"><summary>Pasang atau perbarui</summary><p>Unduh APK, buka file, lalu ikuti petunjuk Android. Saat pertama masuk, pilih bahasa dan buat PIN.</p><p>Sudah punya aplikasinya? Buka <b>Pengaturan → Periksa Pembaruan</b>. Cadangkan koleksi sebelum memasang ulang.</p><a class="install-download" href="https://github.com/Dywxsh/Private-vault/releases/latest">Unduh APK</a> · <a href="keamanan.html#apk">Periksa APK</a></details><details id="backup"><summary>Cadangkan dan pulihkan</summary><p>Buka <b>Pengaturan → Buat Backup</b>. Simpan file .dhikabak di luar ponsel dan simpan kata sandinya terpisah. Untuk mengembalikan file, pilih <b>Pulihkan Backup</b>.</p><p>PIN, latar kartu, dan isi Sampah tidak disertakan. Uji cadangan sebelum menghapus aplikasi.</p></details><details id="berbagi"><summary>Demo Bluetooth</summary><p>Simulasi saja. Situs ini tidak mengirim file.</p><div class="share-example">
+<p><strong>@Rani → @Bima</strong> · Liburan.jpg</p>
+<details>
+<summary>Kirim</summary>
+<p>Setelah Bima mengaktifkan mode Terima, Rani memilih ID @Bima di radar, mencocokkan perangkat, lalu memilih Liburan.jpg dan mengetuk <strong>Kirim</strong>.</p>
+</details>
+<details>
+<summary>Terima</summary>
+<p>Bima membuat ID, menyalakan Bluetooth, lalu mengizinkan ponselnya terlihat selama 2 menit. Setelah memeriksa pengirim dan nama file, Bima mengetuk <strong>Terima file</strong>. Saat transfer selesai, ia memilih <strong>Simpan ke brankas</strong>.</p>
+</details>
+</div>
+</details><details id="bahasa"><summary>Bahasa dan tampilan</summary><p>Di Pengaturan, pilih bahasa Indonesia, Inggris, Spanyol, Jerman, Mandarin, atau Jepang. Ketuk pensil di kartu Beranda untuk mengganti latar.</p></details><details id="info"><summary>Tentang dan kode sumber</summary><section id="pengembang" class="section docs">
+<span id="tentang"></span>
+<p>Astra Vault adalah brankas pribadi untuk Android yang dikembangkan oleh <a href="https://github.com/Dywxsh">Dywxsh</a>. Kamu bisa menyimpan foto, video, dan komik CBZ di perangkat, lalu membuka koleksi dengan PIN atau biometrik.</p>
+<div class="docs-grid project-cards">
+<article>
+<h3>Teknologi</h3>
+<p>Astra Vault ditulis dalam <strong>Kotlin</strong>. Antarmukanya menggunakan <strong>Jetpack Compose</strong> dan komponen Material 3.</p>
+<p>Astra Vault mendukung Android 8.0 ke atas (API 26) dan menggunakan Android SDK 35 untuk kompilasi dan target aplikasi.</p>
+<a href="https://github.com/Dywxsh/Private-vault/blob/main/app/build.gradle.kts">Lihat konfigurasi Android</a>
+</article>
+<article>
+<h3>Lisensi kode sumber</h3>
+<p>Dywxsh merilis kode asli Astra Vault dengan lisensi <strong>Apache-2.0</strong>. Komponen pihak ketiga mengikuti lisensi masing-masing.</p>
+<a href="lisensi.html#kode">Baca cakupan lisensi</a>
+</article>
+<article id="roadmap"><a href="https://github.com/Dywxsh/Private-vault/issues">Usulan fitur dan laporan masalah</a></article>
+</div>
+</section>
+<section class="section docs" id="dokumentasi">
+<h2>Untuk pengembang</h2>
+<p>Kode Astra Vault tersedia di repositori Private-vault.</p>
+<div class="docs-grid">
+<article>
+<h3>Menjalankan proyek</h3>
+<p>Salin repositori dengan Git, lalu buka folder <code>Private-vault</code> di Android Studio.</p>
+<pre tabindex="0"><code>git clone https://github.com/Dywxsh/Private-vault.git</code></pre>
+<p>Tunggu sinkronisasi Gradle selesai. Pilih emulator atau perangkat Android, lalu jalankan konfigurasi debug dengan <strong>Run</strong>.</p>
+<a href="https://github.com/Dywxsh/Private-vault">Jelajahi kode sumber</a>
+</article>
+<article>
+<h3>Menguji pemulihan brankas</h3>
+<p>Cadangkan foto, video, dan CBZ contoh. Pulihkan di perangkat lain, lalu cek jumlah file, pemutaran video, dan urutan halaman.</p>
+<a href="#backup">Lihat langkah backup</a>
+</article>
+</div>
+<article class="demo">
+<h3>Demo pengurutan halaman CBZ</h3>
+<p>Bandingkan posisi halaman 10 saat nama file diurutkan sebagai teks atau angka.</p>
+<div class="sort-options" role="group" aria-label="Urutkan halaman">
+<button type="button" aria-pressed="true" data-order="text">Urutan teks</button>
+<button type="button" aria-pressed="false" data-order="number">Urutan angka</button>
+</div>
+<ol id="pages" aria-live="polite"><li>1.jpg</li><li>10.jpg</li><li>2.jpg</li><li>3.jpg</li></ol>
+<code id="sort-code">new Intl.Collator('id', { numeric: false })</code>
+
+</article>
+<section id="riwayat"><h3>Rilis terbaru</h3>
+<div id="rilis" aria-live="polite"></div>
+<a href="https://github.com/Dywxsh/Private-vault/releases">Semua rilis di GitHub</a>
+</section>
+<h3>Kontribusi</h3>
+<p>Buat fork, uji perubahan di cabang terpisah, lalu kirim <a href="https://github.com/Dywxsh/Private-vault/pulls">pull request</a> beserta hasil pengujian.</p>
+</section>
+</details></section></main><script src="demo.js" defer></script><script src="rilis.js?v=6" defer></script><script src="guide.js" defer></script><footer class="site-end">
+<div class="wrap">
+<div class="end-grid">
+<div><a class="brand" href="index.html">Astra Vault</a><p>Brankas pribadi untuk Android</p></div>
+<div><h2>Aplikasi</h2><a href="index.html#instalasi">Unduh APK</a><a href="keamanan.html#migrasi">Pembaruan</a><a href="index.html#backup">Backup</a></div>
+<div><h2>Dukungan</h2><a id="hubungi" href="hubungi.html">FAQ</a><a href="keamanan.html#apk">Periksa APK</a><a href="keamanan.html">Keamanan dan rilis</a></div>
+<div><h2>Informasi</h2><a href="index.html#tentang">Tentang proyek</a><a href="privasi.html">Kebijakan privasi</a><a href="ketentuan.html">Ketentuan</a><a href="lisensi.html">Lisensi dan atribusi</a></div>
+</div>
+<div class="end-base">© 2026 Astra Vault<details id="sumber"><summary>Sumber media preview</summary><ul>
+<li><a href="https://science.nasa.gov/photojournal/great-observatories-unique-views-of-the-milky-way/">Pusat Bima Sakti · NASA, ESA, SSC, CXC dan STScI, PIA12348</a></li>
+<li><a href="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">Bunga mekar · MDN Web Docs, koleksi CC0</a> (video dikompresi tanpa suara)</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Little_Nemo_1905-10-15.jpg">Little Nemo · Winsor McCay, 1905</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Nemo1906.jpg">Little Nemo · Winsor McCay, 1906</a></li></ul></details>
+</div>
+</div>
+</footer>
+<dialog class="media-viewer" aria-labelledby="media-title">
+<div class="viewer-header"><h2 id="media-title"></h2><form method="dialog"><button type="submit">Tutup</button></form></div>
+<div class="viewer-content"></div>
+</dialog>
+<template id="comic-pages">
+<img src="komik/1.jpg" width="1740" height="2376" loading="lazy" alt="Little Nemo, lembar 1">
+<img src="komik/2.jpg" width="1132" height="1548" loading="lazy" alt="Little Nemo, lembar 2">
+</template>
+
+<script src="scroll.js?v=49" defer></script>
+<script src="preview.js?v=39" defer></script>
+<nav class="dock" aria-label="Akses cepat" inert><a href="#instalasi"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Unduh</a><a href="hubungi.html">FAQ</a><a href="#atas" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></nav></body>
+</html>

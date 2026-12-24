@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Security and releases for Astra Vault on Android.">
+<title>Security and releases · Astra Vault</title>
+<link rel="icon" href="./favicon.ico?v=av151" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-round.png?v=av151">
+<link rel="icon" href="./favicon-32.png?v=av151" sizes="32x32" type="image/png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./astra.svg?v=av151">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=av151">
+<link rel="manifest" href="./site.webmanifest?v=av151">
+<link rel="canonical" href="./keamanan-en.html">
+<meta property="og:title" content="Security and releases · Astra Vault">
+<meta property="og:description" content="Security and releases for Astra Vault on Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="./keamanan-en.html">
+<meta property="og:image" content="./logo.png?v=av151">
+<link rel="stylesheet" href="style.css?v=av151"><link rel="stylesheet" href="navigation.css?v=40"><script defer src="navigation.js?v=40"></script></head>
+<body id="atas" class="policy"><header><div class="paper top"><a class="brand" href="index-en.html">Astra <span class="brand-app">Vault</span></a><a href="index-en.html">Home</a><div class="switch" role="group" aria-label="Language"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><a href="keamanan.html" hreflang="id" lang="id" aria-label="Bahasa Indonesia">ID</a><a href="keamanan-en.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a></div></div></header>
+<main class="paper"><p class="edition">Astra Vault · Android</p>
+<h1>Security and releases</h1><p class="lead">Verify the APK source, learn how the vault protects your files and find out what to back up before switching devices.</p>
+<h2 id="migrasi">Android updates</h2><p>In Astra Vault v1.5.1, go to Settings → Check for updates. The app checks the APK checksum and certificate before installation.</p><h3>Older versions</h3>
+<p>The official v1.4.7 and v1.4.8 APKs use the same package, <code>com.dhika.app</code> , and signing certificate. Install the update over the existing version. If Android refuses, stop and check the APK source and signature. Do not uninstall the app to force an update.</p>
+<ol><li>Restore any files you need from Trash. Create a <a href="index-en.html#backup">new backup</a> in a dated folder.</li>
+<li>Keep an extra copy somewhere safe and test recovery on another device. Clearing app data or uninstalling may erase your local vault.</li>
+<li>After updating, open a few files and check the folders. Keep your old backup until you confirm everything is in place.</li></ol>
+<h2 id="apk">Verify the latest APK</h2>
+<p><a id="rilis-link" href="https://github.com/Dywxsh/Private-vault/releases/latest">Open the latest release on GitHub</a></p>
+<p id="berkas">Download the APK and .sha256 file from Assets in the same release.</p>
+<div class="digest"><strong>APK SHA-256</strong><code id="hash-apk">See the .sha256 file included with your release.</code>
+<strong>Signing certificate SHA-256</strong><code>17a80e2b72166b634069c48e7938cd72040c6a0f964eb803695e864d52eaf745</code></div>
+<p>In PowerShell, open your downloads folder. Replace the example name with your APK file name. The second command requires apksigner from Android SDK Build Tools.</p>
+<pre><code id="perintah-apk">Get-FileHash .\FILE_NAME.apk -Algorithm SHA256
+apksigner verify --verbose --print-certs FILE_NAME.apk</code></pre>
+<p>The checksum verifies that the file matches the release asset. The signature ties the APK to its signing certificate. Compare the first result with the official checksum and the <code>certificate SHA-256 digest</code> with the fingerprint above. Cancel installation if verification fails or the values differ.</p>
+<h3>Previous checks</h3><p>The v1.4.8 checksum matched and both APKs passed v2 signature verification. These checks cannot guarantee data recovery or establish that Google has verified the developer’s identity.</p>
+<h2>How is the vault protected?</h2>
+<p>Files and thumbnails use EncryptedFile with AES-256-GCM-HKDF. Android Keystore manages the master key. A four-digit PIN restricts access through the interface. The app stores a PBKDF2 result with a random salt in encrypted preferences and delays further attempts after five failures. Enable your device screen lock too.</p>
+<p>Backups use AES-256-GCM per block with a key derived using PBKDF2-HMAC-SHA256 and 200,000 iterations. Choose a long, unique passphrase. Backups require this password even when biometrics are enabled.</p>
+<h2>Tests and limitations</h2>
+<p>The review covered the <a href="https://github.com/Dywxsh/Private-vault/tree/v1.4.8">v1.4.8 release code</a>, package configuration, checksum and APK certificate.</p>
+<p>File names and some metadata may remain readable in private app storage. Media playback uses temporary copies. Avoid sharing an unlocked device. Test backup recovery before deleting data.</p>
+<p><a href="https://mas.owasp.org/MASVS/05-MASVS-STORAGE/">OWASP MASVS storage reference</a> · <a href="https://developer.android.com/tools/apksigner">apksigner guide</a></p>
+<h2>Contact the developer</h2>
+<p>GitHub Issues are public. Never include your PIN, passwords, vault files, backups, screenshots with personal data or details of security vulnerabilities.</p><p><a href="hubungi-en.html">Find answers or report an issue</a></p>
+<div class="policy-links"><a href="privasi-en.html">Privacy Policy</a><a href="ketentuan-en.html">Terms of Use</a><a href="lisensi-en.html">Licenses and attribution</a><a aria-current="page" href="keamanan-en.html">Security and releases</a></div></main><script src="rilis.js?v=5" defer></script><nav class="dock" aria-label="Quick links" inert><a href="index-en.html#instalasi"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download</a><a href="hubungi-en.html">FAQ</a><a href="#atas" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></nav></body></html>

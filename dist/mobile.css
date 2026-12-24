@@ -1,0 +1,68 @@
+:root{--bg:#080f24;--accent:#62f4d2;--panel:#111d38;--line:#283656;--muted:#c1cce4}
+body{background:radial-gradient(ellipse 48rem 34rem at 80% 15%,#433abc45,transparent),var(--bg)}
+main.wrap{width:min(1110px,90%)}
+.hero{isolation:isolate;position:relative;gap:6%;grid-template-columns:1fr 1fr;padding-block:clamp(4rem,7vw,6.8rem)}
+.hero::before{
+  content:"";
+  grid-area:1/2/2/3;
+  inset:-4rem -4vw -4rem -12%;
+  pointer-events:none;
+  background:linear-gradient(#82cdcd24 1px,transparent 1px),
+             linear-gradient(90deg,#82cdcd24 1px,transparent 1px);
+  background-size:52px 52px;
+  background-position:center;
+  mask-image:radial-gradient(ellipse 70% 62% at center,#000 56%,transparent 100%);
+}
+@media(max-width:850px){
+  .hero::before{grid-area:2/1/3/2;inset:-2rem -5vw -3rem;background-size:32px 32px}
+}
+.platform svg{width:1.1rem;height:1.1rem}
+.platform{display:flex;align-items:center;gap:.35rem;color:var(--accent);font-size:.84rem;font-weight:600;letter-spacing:.025em}
+.pitch h1{font-size:clamp(3.25rem,6.25vw,5.35rem);letter-spacing:-.062em;line-height:1.04;margin:1rem 0 1.25rem}
+.pitch h1 span{display:block;background:linear-gradient(102deg,#65f5d2,#72cdff 56%,#b6a2ff);color:transparent;background-clip:text}
+.pitch .intro{font-size:1.0625rem;max-width:36ch;line-height:1.55;color:var(--muted);margin:0}
+.cta{display:flex;align-items:center;gap:1.35rem;margin-top:1.8rem;flex-wrap:wrap}
+.cta a{font-weight:650;font-size:1rem;text-underline-offset:5px;padding-block:.8rem}
+.cta .get{color:#071931;background:var(--accent);padding:.95rem 1.45rem;text-decoration:none;border-radius:2rem;box-shadow:0 8px 35px #34e7c524;display:flex;align-items:center;gap:.65rem}
+.get:before{content:'';width:1.18rem;height:1.18rem;background:currentColor;clip-path:polygon(45% 0,55% 0,55% 51%,77% 29%,85% 37%,50% 72%,15% 37%,23% 29%,45% 51%,45% 0,0 0,0 65%,10% 65%,10% 86%,90% 86%,90% 65%,100% 65%,100% 100%,0 100%,0 0)}
+.get:hover{background:#a3ffe6}
+.hero .vault{background:linear-gradient(135deg,#273c62,#171c39 80%);border-color:#626f9d;box-shadow:0 25px 60px #0004,0 0 85px #5f6bff36;animation:none;transform:none}
+.block{padding-block:3rem;border-top:1px solid var(--line)}
+.block>h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.04em;margin:0 0 1.75rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:2rem 6%}
+.tools article{display:flex;gap:1.15rem;align-items:start}
+.tools svg{width:3rem;height:3rem;padding:.75rem;flex:none;border-radius:1rem;color:#62f4d2;background:#11343e;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.tools article:nth-child(2) svg{color:#c9adff;background:#302653}
+.tools article:nth-child(3) svg{color:#ffb598;background:#422634}
+.tools article:nth-child(4) svg{color:#82cbff;background:#162e58}
+.tools h3{margin:0;font-size:1.16rem}
+.tools p,.guide p{margin:.35rem 0 0;color:var(--muted);line-height:1.55;font-size:1rem}
+.guide>details{border-bottom:1px solid var(--line);padding:0 0 1.1rem;margin-top:1.1rem}
+.guide>details>summary{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:1.1rem;min-height:44px;cursor:pointer;gap:1rem}
+.guide>details>summary:after{content:'+';font-size:1.6rem;color:var(--accent)}
+.guide>details[open]>summary:after{content:'−'}
+.guide p{margin-bottom:1rem;max-width:70ch}
+.guide a{color:var(--accent)}
+.guide .section{padding-block:1rem}
+.guide{overflow-wrap:anywhere}
+#sort-code{white-space:pre-wrap}
+@media(max-width:850px){
+.hero{grid-template-columns:100%;gap:2rem;text-align:center;padding:2.4rem 0 3rem}
+.pitch h1{font-size:clamp(2.625rem,12.8vw,4.25rem);margin:.7rem auto 1rem}
+.pitch .intro{font-size:.95rem;margin-inline:auto;max-width:34ch}
+.cta,.platform{justify-content:center}
+.cta{margin-top:1.2rem;gap:.4rem 1rem}
+.cta a{font-size:.92rem}
+.cta .get{padding:.85rem 1.06rem}
+.hero .vault{width:min(100%,29rem);margin:auto;padding:.85rem;border-radius:1.6rem}
+.hero .slides{height:clamp(155px,47vw,235px)}
+.block{padding-block:2rem}
+.block>h2{margin-bottom:1.3rem}
+.tools{grid-template-columns:100%;gap:1.5rem}
+.tools article{gap:.9rem}
+.tools svg{width:2.7rem;height:2.7rem;padding:.6rem}
+.tools h3{font-size:1.06rem}
+.tools p{margin-top:.15rem}
+.dock{display:none!important}
+}
+@media(max-width:370px){.cta{flex-direction:column}.hero{gap:1rem}.vault .choices button{font-size:.875rem;gap:.25rem}}
