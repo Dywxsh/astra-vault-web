@@ -20,10 +20,11 @@
 <meta property="og:image" content="https://astravaultapp.pages.dev/logo.png?v=av151">
 <link rel="stylesheet" href="style.css?v=av151"><link rel="stylesheet" href="navigation.css?v=40"><script defer src="navigation.js?v=40"></script></head>
 <body id="atas" class="policy"><header><div class="paper top"><a class="brand" href="index.html">Astra <span class="brand-app">Vault</span></a><a href="index.html">Beranda</a><div class="switch" role="group" aria-label="Bahasa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><a href="keamanan.html" hreflang="id" lang="id" aria-label="Bahasa Indonesia" aria-current="page">ID</a><a href="keamanan-en.html" hreflang="en" lang="en" aria-label="English">EN</a></div></div></header>
-<main class="paper"><p class="edition">Astra Vault · Android</p>
+<main class="paper"><p class="edition">Android · 2 Januari 2027</p>
 <h1>Keamanan dan rilis</h1><p class="lead">Periksa asal APK, kenali perlindungan brankas, dan pahami apa yang perlu dicadangkan sebelum mengganti perangkat.</p>
-<h2 id="migrasi">Pembaruan Android</h2><p>Di Astra Vault v1.5.1, pilih Pengaturan → Periksa Pembaruan. Aplikasi memeriksa checksum dan sertifikat APK sebelum pemasangan.</p><h3>Versi lama</h3>
-<p>APK resmi v1.4.7 dan v1.4.8 menggunakan paket <code>com.dhika.app</code> dan sertifikat yang sama. Coba pasang pembaruan langsung di atas versi lama. Jika Android menolak, hentikan pemasangan dan periksa sumber serta tanda tangan APK. Jangan mencopot aplikasi untuk memaksa pembaruan.</p>
+<h2 id="migrasi">Sebelum memperbarui</h2>
+<p>Di versi 1.5.3, buka Pengaturan → Periksa Pembaruan. Aplikasi memeriksa checksum dan sertifikat APK. Pasang pembaruan paket resmi <code>com.dhika.app</code> di atas aplikasi yang terpasang. Jika Android menolak, berhenti dan periksa sumbernya. Jangan mencopot aplikasi untuk memaksa pembaruan.</p>
+<p><strong>Versi 1.6.0 masih dikembangkan.</strong> Setelah brankas dibuka, nama file akan dimigrasikan ke indeks privat. Pastikan kamu ingat PIN dan uji cadangan terlebih dahulu. Jangan memasang 1.5.3 di atas data hasil migrasi karena versi lama tidak bisa membaca struktur baru.</p>
 <ol><li>Pulihkan file yang masih diperlukan dari Sampah. Buat <a href="index.html#backup">cadangan baru</a> di folder bertanggal.</li>
 <li>Simpan salinan tambahan di tempat aman dan uji pemulihan di perangkat lain. Menghapus data atau mencopot aplikasi dapat menghilangkan brankas lokal.</li>
 <li>Setelah memperbarui, buka beberapa file dan periksa folder. Simpan cadangan lama sampai hasilnya sesuai.</li></ol>
@@ -36,14 +37,10 @@
 <pre><code id="perintah-apk">Get-FileHash .\NAMA_FILE.apk -Algorithm SHA256
 apksigner verify --verbose --print-certs NAMA_FILE.apk</code></pre>
 <p>Checksum memastikan isi file cocok dengan aset rilis. Tanda tangan mengikat APK ke sertifikat penandatangan. Cocokkan hasil pertama dengan checksum resmi dan nilai <code>certificate SHA-256 digest</code> dengan sidik jari di atas. Batalkan pemasangan jika verifikasi gagal atau nilainya berbeda.</p>
-<h3>Hasil pemeriksaan terdahulu</h3><p>Checksum v1.4.8 cocok dan kedua APK lulus verifikasi tanda tangan v2. Pemeriksaan ini tidak menjamin pemulihan data atau membuktikan verifikasi identitas pengembang oleh Google.</p>
-<h2>Bagaimana brankas dilindungi?</h2>
-<p>Isi file dan thumbnail menggunakan EncryptedFile dengan AES-256-GCM-HKDF. Android Keystore mengelola kunci utama. PIN empat digit membatasi akses lewat antarmuka. Aplikasi menyimpan hasil PBKDF2 dengan salt acak dalam preferensi terenkripsi dan menunda percobaan setelah lima kegagalan. Aktifkan juga kunci layar perangkat.</p>
-<p>Cadangan memakai AES-256-GCM per blok dan kunci dari PBKDF2-HMAC-SHA256 dengan 200.000 iterasi. Pilih frasa sandi unik yang panjang. Cadangan memerlukan kata sandi ini meskipun biometrik aktif.</p>
-<h2>Uji dan batas pemeriksaan</h2>
-<p>Ruang lingkup pemeriksaan mencakup <a href="https://github.com/Dywxsh/Private-vault/tree/v1.4.8">kode rilis v1.4.8</a>, konfigurasi paket, checksum dan sertifikat APK.</p>
-<p>Nama file dan sebagian metadata masih dapat terbaca di ruang privat aplikasi. Pemutaran media menggunakan salinan sementara. Hindari berbagi perangkat dalam keadaan terbuka. Uji pemulihan cadangan sebelum menghapus data. Pengujian pada perangkat fisik, pemulihan setelah gangguan, dan audit independen masih diperlukan.</p>
-<p><a href="https://mas.owasp.org/MASVS/05-MASVS-STORAGE/">Acuan penyimpanan OWASP MASVS</a> · <a href="https://developer.android.com/tools/apksigner">Panduan apksigner</a></p>
-<h2>Hubungi pengembang</h2>
-<p>GitHub Issues bersifat publik. Jangan sertakan PIN, kata sandi, file brankas, cadangan, tangkapan layar berisi data pribadi, atau rincian celah keamanan.</p><p><a href="hubungi.html">Buka FAQ dan laporan</a></p>
+<h2>Perlindungan dan batasnya</h2>
+<p>Aplikasi mengenkripsi file dan thumbnail serta memakai Android Keystore. Di 1.5.3, nama dan sebagian metadata masih bisa terbaca di penyimpanan privat. Pembaca dapat membuat salinan sementara. File asli dan hasil ekspor berada di luar perlindungan brankas. Pratinjau eksternal bisa direkam.</p>
+<p>Versi 1.6.0 mempertahankan PIN lama empat digit hingga diubah. PIN baru memakai enam digit. Biometrik bersifat opsional dan memerlukan autentikasi kelas kuat. Cadangan dan paket Quick Share baru memerlukan sandi minimal 12 karakter. Cadangan lama tetap memakai sandi aslinya.</p>
+<h2 id="lapor">Melaporkan masalah keamanan</h2>
+<p>Buka GitHub Security untuk <a href="https://github.com/Dywxsh/Private-vault/security">aplikasi Android</a> atau <a href="https://github.com/Dywxsh/astra-vault-web/security">situs</a>. Gunakan <strong>Report a vulnerability</strong> jika tersedia. Jika tombol belum ada, simpan rinciannya sampai kanal privat tersedia. Jangan menulis kredensial, isi file atau rincian celah keamanan di Issues.</p>
+<p><a href="privasi.html#kontak">Permintaan privasi</a> dan <a href="privasi.html#laporan">laporan crash opsional</a> ditangani terpisah.</p>
 <div class="policy-links"><a href="privasi.html">Kebijakan Privasi</a><a href="ketentuan.html">Ketentuan Penggunaan</a><a href="lisensi.html">Lisensi dan atribusi</a><a aria-current="page" href="keamanan.html">Keamanan dan rilis</a></div></main><script src="rilis.js?v=5" defer></script><nav class="dock" aria-label="Akses cepat" inert><a href="index.html#instalasi"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Unduh</a><a href="hubungi.html">FAQ</a><a href="#atas" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></nav></body></html>
