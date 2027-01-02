@@ -20,10 +20,11 @@
 <meta property="og:image" content="https://astravaultapp.pages.dev/logo.png?v=av151">
 <link rel="stylesheet" href="style.css?v=av151"><link rel="stylesheet" href="navigation.css?v=40"><script defer src="navigation.js?v=40"></script></head>
 <body id="atas" class="policy"><header><div class="paper top"><a class="brand" href="index-en.html">Astra <span class="brand-app">Vault</span></a><a href="index-en.html">Home</a><div class="switch" role="group" aria-label="Language"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><a href="keamanan.html" hreflang="id" lang="id" aria-label="Bahasa Indonesia">ID</a><a href="keamanan-en.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a></div></div></header>
-<main class="paper"><p class="edition">Astra Vault · Android</p>
+<main class="paper"><p class="edition">Android · 2 January 2027</p>
 <h1>Security and releases</h1><p class="lead">Verify the APK source, learn how the vault protects your files and find out what to back up before switching devices.</p>
-<h2 id="migrasi">Android updates</h2><p>In Astra Vault v1.5.1, go to Settings → Check for updates. The app checks the APK checksum and certificate before installation.</p><h3>Older versions</h3>
-<p>The official v1.4.7 and v1.4.8 APKs use the same package, <code>com.dhika.app</code> , and signing certificate. Install the update over the existing version. If Android refuses, stop and check the APK source and signature. Do not uninstall the app to force an update.</p>
+<h2 id="migrasi">Before updating</h2>
+<p>In 1.5.3, open Settings → Check for updates. The app checks the checksum and signing certificate. For the official package <code>com.dhika.app</code>, install over the current app. If Android refuses, stop and check the source. Never uninstall to force an update.</p>
+<p><strong>Version 1.6.0 is in development.</strong> After unlock it migrates filenames to a private index. Confirm that you remember your PIN and test your backup first. Do not install 1.5.3 over migrated data. It cannot read the new layout.</p>
 <ol><li>Restore any files you need from Trash. Create a <a href="index-en.html#backup">new backup</a> in a dated folder.</li>
 <li>Keep an extra copy somewhere safe and test recovery on another device. Clearing app data or uninstalling may erase your local vault.</li>
 <li>After updating, open a few files and check the folders. Keep your old backup until you confirm everything is in place.</li></ol>
@@ -36,14 +37,10 @@
 <pre><code id="perintah-apk">Get-FileHash .\FILE_NAME.apk -Algorithm SHA256
 apksigner verify --verbose --print-certs FILE_NAME.apk</code></pre>
 <p>The checksum verifies that the file matches the release asset. The signature ties the APK to its signing certificate. Compare the first result with the official checksum and the <code>certificate SHA-256 digest</code> with the fingerprint above. Cancel installation if verification fails or the values differ.</p>
-<h3>Previous checks</h3><p>The v1.4.8 checksum matched and both APKs passed v2 signature verification. These checks cannot guarantee data recovery or establish that Google has verified the developer’s identity.</p>
-<h2>How is the vault protected?</h2>
-<p>Files and thumbnails use EncryptedFile with AES-256-GCM-HKDF. Android Keystore manages the master key. A four-digit PIN restricts access through the interface. The app stores a PBKDF2 result with a random salt in encrypted preferences and delays further attempts after five failures. Enable your device screen lock too.</p>
-<p>Backups use AES-256-GCM per block with a key derived using PBKDF2-HMAC-SHA256 and 200,000 iterations. Choose a long, unique passphrase. Backups require this password even when biometrics are enabled.</p>
-<h2>Tests and limitations</h2>
-<p>The review covered the <a href="https://github.com/Dywxsh/Private-vault/tree/v1.4.8">v1.4.8 release code</a>, package configuration, checksum and APK certificate.</p>
-<p>File names and some metadata may remain readable in private app storage. Media playback uses temporary copies. Avoid sharing an unlocked device. Test backup recovery before deleting data.</p>
-<p><a href="https://mas.owasp.org/MASVS/05-MASVS-STORAGE/">OWASP MASVS storage reference</a> · <a href="https://developer.android.com/tools/apksigner">apksigner guide</a></p>
-<h2>Contact the developer</h2>
-<p>GitHub Issues are public. Never include your PIN, passwords, vault files, backups, screenshots with personal data or details of security vulnerabilities.</p><p><a href="hubungi-en.html">Find answers or report an issue</a></p>
+<h2>Protection and limits</h2>
+<p>The app encrypts files and thumbnails and uses Android Keystore. In 1.5.3, names and some metadata can still be readable inside private storage. Readers may create temporary copies. Original files and external exports are separate. External previews allow screen recording.</p>
+<p>Version 1.6.0 keeps existing four-digit PINs until changed. New PINs use six digits. Optional biometric unlock requires a strong authenticator. New backups and Quick Share packages require at least 12 characters. Older backups still use the original password.</p>
+<h2 id="lapor">Report a security concern</h2>
+<p>Check GitHub Security for the <a href="https://github.com/Dywxsh/Private-vault/security">Android app</a> or <a href="https://github.com/Dywxsh/astra-vault-web/security">website</a>. Use <strong>Report a vulnerability</strong> only if available. Otherwise keep the details private until a confidential channel is available. Do not post credentials, files or security details in Issues.</p>
+<p><a href="privasi-en.html#kontak">Privacy requests</a> and <a href="privasi-en.html#laporan">optional crash reports</a> are handled separately.</p>
 <div class="policy-links"><a href="privasi-en.html">Privacy Policy</a><a href="ketentuan-en.html">Terms of Use</a><a href="lisensi-en.html">Licenses and attribution</a><a aria-current="page" href="keamanan-en.html">Security and releases</a></div></main><script src="rilis.js?v=5" defer></script><nav class="dock" aria-label="Quick links" inert><a href="index-en.html#instalasi"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download</a><a href="hubungi-en.html">FAQ</a><a href="#atas" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></nav></body></html>
